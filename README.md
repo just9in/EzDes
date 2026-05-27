@@ -1,36 +1,194 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ezdes — AI Creative Director & Prompt Compiler (MVP)
 
-## Getting Started
+**Ezdes** is a design-tool-inspired, premium visual creative-direction wizard and prompt compiler. It solves a major bottleneck in frontend development: **most developers get mediocre, template-like frontend output from AI coding assistants because their prompts are vague and lack spatial, typographic, and motion choreography details.**
 
-First, run the development server:
+Instead of generating React code directly, **Ezdes** guides users through a premium visual form matrix, captures their precise aesthetic and structural choices, and compiles those configurations into a highly detailed, technical **Master Blueprint Prompt**. This blueprint is copy-ready for direct injection into Cursor, Claude, v0, Lovable, or any LLM-based page builder, allowing them to output pixel-perfect, custom frontend solutions.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ━━━━━━━━━━━━━━━━━━━━
+##  PRODUCT WORKFLOW & PATHS
+## ━━━━━━━━━━━━━━━━━━━━
+
+Ezdes enforces a single, frictionless visual stream:
+```txt
+Landing Page (/) ➔ Creative Wizard (/create) ➔ Summary Review ➔ Prompt Workspace (/result)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Landing Page (`/`)**: A high-end dark SaaS introduction featuring micro-noises, radial spotlights, bento highlight arrays, and an interactive active compiler showcase card.
+2. **Creative Stepper Wizard (`/create`)**: A 6-step responsive selector matrix leveraging card-based inputs to choose layouts, typography scales, spacing density, and animation personalità:
+   - **Step 1: Basics** (Name, Industry, Description, CTA text, Brand Tone).
+   - **Step 2: Design Tokens** (Canvas theme, Color mood, Font pairs, Corner radii, Pad density).
+   - **Step 3: Hero Composition** (Structure layouts, Backdrops, Headline designs, Entry reveals).
+   - **Step 4: Bento Geometry** (Asymmetric features, Materials, Spots hovers, Scroll entrances).
+   - **Step 5: Motion Profiles** (Framer Motion / GSAP, Timing scales, Stiffness parameters).
+   - **Step 6: Review** (Structured overview cards summarizing configurations before build).
+3. **Prompt Dashboard (`/result`)**: Renders a split workspace. The left column lists chosen design blocks, and the right column houses a custom, scrollable **Markdown Terminal** preview with line numbers and a dynamic Clipboard Copy button. Includes safe empty-state redirects.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ━━━━━━━━━━━━━━━━━━━━
+##  STATE ARCHITECTURE
+## ━━━━━━━━━━━━━━━━━━━━
 
-## Learn More
+All configurations are handled inside a type-safe Zustand store, maintaining default baseline choices to protect against dead layout states.
 
-To learn more about Next.js, take a look at the following resources:
+```typescript
+type EzdesBlueprintState = {
+  project: {
+    name: string;
+    industry: string;
+    audience: string;
+    offer: string;
+    primaryCTA: string;
+    tone: "premium" | "playful" | "technical" | "luxury" | "brutalist";
+  };
+  globalDesign: {
+    theme: "dark" | "light";
+    colorMood: "cinematic" | "editorial" | "vibrant" | "minimal" | "neo-brutalist";
+    typography: "geometric-sans" | "serif-luxury" | "monospace-dev";
+    radius: "sharp" | "soft" | "pill";
+    density: "spacious" | "balanced" | "compact";
+  };
+  hero: {
+    layout: "center-monolith" | "split-50-50" | "bottom-anchor";
+    background: "solid-noise" | "video" | "webgl-3d" | "gradient-mesh";
+    headlineStyle: "massive" | "editorial" | "technical";
+    motion: "word-stagger" | "blur-reveal" | "parallax" | "minimal-fade";
+  };
+  bento: {
+    grid: "asymmetric-hero-feature" | "perfect-matrix" | "alternating-flow";
+    cardMaterial: "flat" | "glass" | "soft-cinematic";
+    hover: "magnetic-lift" | "radial-spotlight" | "image-reveal";
+    entrance: "cascading-pop" | "scroll-glide";
+  };
+  outputPreferences: {
+    framework: "nextjs";
+    styling: "tailwind-shadcn";
+    animation: "framer-motion" | "gsap";
+    detailLevel: "strict" | "balanced" | "experimental";
+  };
+  currentStep: number;
+  motionPersonality?: "calm" | "sharp" | "dramatic" | "playful";
+};
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ━━━━━━━━━━━━━━━━━━━━
+##  COMPILATION PAYLOAD STRUCTURE
+## ━━━━━━━━━━━━━━━━━━━━
 
-## Deploy on Vercel
+The compiler modules inside `lib/compiler/` take the Zustand store state and dynamically map the selectors to professional visual directions. The resulting technical prompt includes:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* **Role Declaration**: Elite creative director and full-stack frontend engineer.
+* **Project Context**: Direct copywriting guidelines matching the brand tone (e.g. brutalist maps uppercase statements; luxury maps italic serifs).
+* **Global Design Tokens**:
+  * Real-world CSS variables mapping HSL color spaces (e.g. Cinematic Obsidian black, Editorial Jet black, Cyber Navy, Warm Minimal, Acid brutalist).
+  * Border radii scaling factors (`rounded-none`, `rounded-xl`, `rounded-full`).
+  * Spacing paddings (Airy, standard balanced, or tightly packed dashboards).
+* **Asset Inventory & Depth Layers**: Explains z-index stacking layers (z-0 noise backgrounds, z-10 cards/metrics, z-20 sticky navs, z-30 spotlight hovers).
+* **Spatial Layout Grid**: Responsive desktop/tablet/mobile column spans and safe-guard margins.
+* **Hero & Bento Focus**: Outlines centered, split, or bottom anchored layouts, alongside material parameters (translucent glass, soft carbon, brutalist outline slabs), cursor spots, tilts, and grids.
+* **Motion Choreography**: Easing curves (`cubic-bezier(0.16, 1, 0.3, 1)`), timed stagger intervals, will-change viewport accelerators, and `@media (prefers-reduced-motion)` access overlays.
+* **Engineering Standards**: Enforces modular code, Next.js route boundaries, Tailwind variables, actual copywriting copy instead of dummy placeholders, and strict negative instructions (no boring layout structures, no random gradient slop).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## ━━━━━━━━━━━━━━━━━━━━
+##  TECH STACK & STYLING
+## ━━━━━━━━━━━━━━━━━━━━
+
+- **Core**: Next.js App Router (React 19, TypeScript)
+- **Styling**: Tailwind CSS v4 (using CSS-first `@theme` declarations, variables, and modern variables)
+- **State Management**: Zustand
+- **Animations**: Framer Motion (page slides, card rises, step glides)
+- **Icons**: Lucide React
+- **Design Tokens**: Standard Radix color scales, custom scrollbars, SVG analog micro-noises, and radial gradient matrix screens.
+
+---
+
+## ━━━━━━━━━━━━━━━━━━━━
+##  GETTING STARTED
+## ━━━━━━━━━━━━━━━━━━━━
+
+### 1. Installation
+Install project dependencies using your package manager:
+```bash
+npm install
+```
+
+### 2. Run the Development Server
+Launch the active local server:
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) inside your browser.
+
+### 3. Production Compilation Verification
+To execute standard linting checks and build an optimized deployment payload:
+```bash
+npm run build
+```
+
+---
+
+## ━━━━━━━━━━━━━━━━━━━━
+##  PROJECT FILE STRUCTURE
+## ━━━━━━━━━━━━━━━━━━━━
+
+```txt
+app/
+  page.tsx             # Landing entry
+  create/
+    page.tsx           # Stepper page
+  result/
+    page.tsx           # Results prompt preview
+  globals.css          # Tailwind CSS v4 config & styling custom classes
+  layout.tsx
+
+components/
+  landing/             # Landing page section cards
+    LandingHero.tsx
+    ProblemSection.tsx
+    HowItWorks.tsx
+    FeatureHighlights.tsx
+    FinalCTA.tsx
+  wizard/              # Interactive Form controls
+    WizardShell.tsx
+    ProgressHeader.tsx
+    StepNavigation.tsx
+    OptionCard.tsx
+    ProjectBasicsStep.tsx
+    GlobalDesignStep.tsx
+    HeroStep.tsx
+    BentoStep.tsx
+    MotionStep.tsx
+    ReviewStep.tsx
+  blueprint/           # Final prompt display dashboards
+    BlueprintPreview.tsx
+    CopyBlueprintButton.tsx
+    ResultSummary.tsx
+  ui/                  # SaaS interactive primitives
+    button.tsx
+    input.tsx
+    textarea.tsx
+
+lib/
+  compiler/            # Dynamic prompt compiling algorithms
+    compileBlueprint.ts
+    sections/
+      compileProjectContext.ts
+      compileGlobalDesign.ts
+      compileHero.ts
+      compileBento.ts
+      compileMotion.ts
+      compileTechnicalRequirements.ts
+  utils.ts             # cn style merger class helper
+
+store/
+  useBlueprintStore.ts # Zustand global store
+
+types/
+  blueprint.ts         # TypeScript shape specifications
+```
